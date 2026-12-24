@@ -7,3 +7,4 @@ It's a simple UI that involves numbers.
 
 :D
 
+<img width="646" height="187" alt="Screenshot 2026-12-24 12 41 55 AM" src="https://github.com/user-attachments/assets/704352af-2a55-4240-983b-5088c509df51" />
