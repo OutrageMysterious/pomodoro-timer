@@ -52,44 +52,174 @@ def loading_loop():
     time.sleep(2)
 
 def countdown(minutes, break_minutes):
-    print(r""" ____  ____  _      ____  ____  ____  ____  ____    _____ _  _      _____ ____ 
+    numbers = [r"""
+  /$$$$$$ 
+ /$$$_  $$
+| $$$$\ $$
+| $$ $$ $$
+| $$\ $$$$
+| $$ \ $$$
+|  $$$$$$/
+ \______/ 
+""", r"""
+   /$$  
+ /$$$$  
+|_  $$  
+  | $$  
+  | $$  
+  | $$  
+ /$$$$$$
+|______/        
+""", r"""
+  /$$$$$$ 
+ /$$__  $$
+|__/  \ $$
+  /$$$$$$/
+ /$$____/ 
+| $$      
+| $$$$$$$$
+|________/
+""", r"""
+  /$$$$$$ 
+ /$$__  $$
+|__/  \ $$
+   /$$$$$/
+  |___  $$
+ /$$  \ $$
+|  $$$$$$/
+ \______/        
+""", r"""
+ /$$   /$$
+| $$  | $$
+| $$  | $$
+| $$$$$$$$
+|_____  $$
+      | $$
+      | $$
+      |__/      
+""", r"""
+ /$$$$$$$ 
+| $$____/ 
+| $$      
+| $$$$$$$ 
+|_____  $$
+ /$$  \ $$
+|  $$$$$$/
+ \______/ 
+""", r"""
+  /$$$$$$ 
+ /$$__  $$
+| $$  \__/
+| $$$$$$$ 
+| $$__  $$
+| $$  \ $$
+|  $$$$$$/
+ \______/ 
+""", r"""
+ /$$$$$$$$
+|_____ $$/
+     /$$/ 
+    /$$/  
+   /$$/   
+  /$$/    
+ /$$/     
+|__/      
+""", r"""
+  /$$$$$$ 
+ /$$__  $$
+| $$  \ $$
+|  $$$$$$/
+ >$$__  $$
+| $$  \ $$
+|  $$$$$$/
+ \______/ 
+""", r"""
+  /$$$$$$ 
+ /$$__  $$
+| $$  \ $$
+|  $$$$$$$
+ \____  $$
+ /$$  \ $$
+|  $$$$$$/
+ \______/ 
+"""]
+    number_width = max(
+        len(line) for number in numbers for line in number.splitlines()
+    )
+
+    colon_lines = [
+    " ",
+    " ",
+    " /$$",
+    "| $$",
+    " ",
+    " /$$",
+    "| $$",
+    " ",
+    ]
+
+    def render_time(seconds):
+        time_text = f"{seconds // 60:02d}:{seconds % 60:02d}"
+        parts = []
+
+        for character in time_text:
+            if character == ":":
+                parts.append(colon_lines)
+            else:
+                parts.append(numbers[int(character)].splitlines())
+
+        return "\n".join(
+            " ".join(f"{line:<{number_width}}" for line in row).rstrip()
+            for row in zip(*parts)
+        )
+
+    print(r"""
+     ____  ____  _      ____  ____  ____  ____  ____    _____ _  _      _____ ____ 
     /  __\/  _ \/ \__/|/  _ \/  _ \/  _ \/  __\/  _ \  /__ __Y \/ \__/|/  __//  __\
     |  \/|| / \|| |\/||| / \|| | \|| / \||  \/|| / \|    / \ | || |\/|||  \  |  \/|
     |  __/| \_/|| |  ||| \_/|| |_/|| \_/||    /| \_/|    | | | || |  |||  /_ |    /
     \_/   \____/\_/  \|\____/\____/\____/\_/\_\\____/    \_/ \_/\_/  \|\____\\_/\_\
-                                                                                   """)
-
+                
+                """)
     show_time = 0
-    x = ""
-    x = random.choice(f"Quote(s) of the day: {motivational_quotes}\n")
+    x = f"Quote of the day: {random.choice(motivational_quotes)}"
     print(x)
     for i in range(minutes * 60, 0, -1):
-        print(f"Time remaining (focus): {i // 60}:{i % 60:02d}")
-        print(f"You're {minutes/i*100:.2f}% done with your focus time!")
+        print(f"Time remaining (focus):\n{render_time(i)}")
+        print(
+            f"\nYou're {(minutes * 60 - i) / (minutes * 60) * 100:.2f}% "
+            "done with your focus time!"
+        )
         if show_time != 30:
             print(x)
             show_time += 1
             if show_time == 30:
                 show_time = 0
-                x = random.choice(f"Quote(s) of the day: {motivational_quotes}\n")
+                x = f"Quote of the day: {random.choice(motivational_quotes)}"
         time.sleep(1)
         os.system("clear")
 
     show_time = 0
-    x = random.choice(f"Quote(s) of the day: {motivational_quotes}\n")
+    x = f"Quote of the day: {random.choice(motivational_quotes)}"
+
     for i in range(break_minutes * 60, 0, -1):
-        print(f"Time remaining (break): {i // 60}:{i % 60:02d}")
+        print(f"Time remaining (break):\n{render_time(i)}")
+        print(
+            f"\nYou're {(break_minutes * 60 - i) / (break_minutes * 60) * 100:.2f}% "
+            "done with your break time!"
+        )
         if show_time != 30:
             print(x)
             show_time += 1
             if show_time == 30:
                 show_time = 0
-                x = random.choice(f"Quote(s) of the day: {motivational_quotes}\n")
+                x = f"Quote of the day: {random.choice(motivational_quotes)}"
         time.sleep(1)
         os.system("clear")
     print("Pomodoro complete! Take a break or start another session.")
     time.sleep(1)
-    
+
+
 
         
 
@@ -100,12 +230,14 @@ os.system("clear")
 
 while True:
     option = 0
-    print(r""" ____  ____  _      ____  ____  ____  ____  ____    _____ _  _      _____ ____ 
-/  __\/  _ \/ \__/|/  _ \/  _ \/  _ \/  __\/  _ \  /__ __Y \/ \__/|/  __//  __\
-|  \/|| / \|| |\/||| / \|| | \|| / \||  \/|| / \|    / \ | || |\/|||  \  |  \/|
-|  __/| \_/|| |  ||| \_/|| |_/|| \_/||    /| \_/|    | | | || |  |||  /_ |    /
-\_/   \____/\_/  \|\____/\____/\____/\_/\_\\____/    \_/ \_/\_/  \|\____\\_/\_\
-                                                                               """)
+    print(r""" Welcome to the...
+     ____  ____  _      ____  ____  ____  ____  ____    _____ _  _      _____ ____ 
+    /  __\/  _ \/ \__/|/  _ \/  _ \/  _ \/  __\/  _ \  /__ __Y \/ \__/|/  __//  __\
+    |  \/|| / \|| |\/||| / \|| | \|| / \||  \/|| / \|    / \ | || |\/|||  \  |  \/|
+    |  __/| \_/|| |  ||| \_/|| |_/|| \_/||    /| \_/|    | | | || |  |||  /_ |    /
+    \_/   \____/\_/  \|\____/\____/\____/\_/\_\\____/    \_/ \_/\_/  \|\____\\_/\_\
+                
+                """)
     print("Select an option:")
     print("[1] Start Pomodoro")
     print("[2] Custom Pomodoro")
@@ -123,12 +255,14 @@ while True:
         loading_time += 3.4
         os.system("clear")
         while True:
-            print(r""" ____  ____  _      ____  ____  ____  ____  ____    _____ _  _      _____ ____ 
-                      /  __\/  _ \/ \__/|/  _ \/  _ \/  _ \/  __\/  _ \  /__ __Y \/ \__/|/  __//  __\
-                      |  \/|| / \|| |\/||| / \|| | \|| / \||  \/|| / \|    / \ | || |\/|||  \  |  \/|
-                      |  __/| \_/|| |  ||| \_/|| |_/|| \_/||    /| \_/|    | | | || |  |||  /_ |    /
-                       \_/   \____/\_/  \|\____/\____/\____/\_/\_\\____/    \_/ \_/\_/  \|\____\\_/\_\
-                                                                                                    """)
+            print(r""" Welcome to the...
+ ____  ____  _      ____  ____  ____  ____  ____    _____ _  _      _____ ____ 
+/  __\/  _ \/ \__/|/  _ \/  _ \/  _ \/  __\/  _ \  /__ __Y \/ \__/|/  __//  __\
+|  \/|| / \|| |\/||| / \|| | \|| / \||  \/|| / \|    / \ | || |\/|||  \  |  \/|
+|  __/| \_/|| |  ||| \_/|| |_/|| \_/||    /| \_/|    | | | || |  |||  /_ |    /
+\_/   \____/\_/  \|\____/\____/\____/\_/\_\\____/    \_/ \_/\_/  \|\____\\_/\_\
+            
+            """)
             if option == 1:
                 while True:
                     try:
@@ -158,6 +292,10 @@ while True:
                             break
                 if min != 0:
                     countdown(min, break_min)
+                    total_min += min
+                    total_break_min += break_min
+                    total_time += min + break_min
+                    total_sessions += 1
                 break
                             
             elif option == 2:
@@ -178,6 +316,12 @@ while True:
                         break
                 if min != 0:
                     countdown(min, break_min)
+                    total_min += min
+                    total_break_min += break_min
+                    total_time += min + break_min
+                    total_sessions += 1
+
+                break
 
             elif option == 3:
                 name = input("What's your name? \n> ")
@@ -195,9 +339,9 @@ while True:
                 print()
                 
                 if total_min > 60:
-                    print(f"Total focus time (definetly not including breaks): {total_min // 60} hours and {total_min % 60} minutes")
+                    print(f"Total focus time (definitely not including breaks): {total_min // 60} hours and {total_min % 60} minutes")
                 else:
-                    print(f"Total focus time (definetly not including breaks): {total_min} minutes")
+                    print(f"Total focus time (definitely not including breaks): {total_min} minutes")
                 time.sleep(2)
 
                 if total_break_min > 60:
@@ -218,11 +362,13 @@ while True:
                 print(f"Total time spent on loading screens: {loading_time // 60} minutes and {loading_time % 60} seconds")
                 time.sleep(10)
                 os.system("clear")
+                option = 0
                 continue
+                
                 
 
             elif option == 4:
-                print("uhh... thanks for using my pomodoro timer!")
+                print("Thanks for using my Pomodoro timer!")
                 print("Made by OutrageMysterious. ")
                 time.sleep(5)
                 exit()
