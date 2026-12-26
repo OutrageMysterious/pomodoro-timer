@@ -15,6 +15,8 @@ total_time = 0
 show_time = 0
 loading_time = 0
 
+
+
 motivational_quotes = ["Keep going!", "Stay focused!", "Get off of that Y0uTube!", "You can do it!", "Almost there!", "Don't give up!", "Keep pushing!", "Stay strong!", "Focus on your goals!", "Believe in yourself!", "One small step for man, one giant leap for mankind!"]    
 x = 0
 name = ""
@@ -27,28 +29,28 @@ def delete_last_line():
     sys.stdout.flush()
 
 def loading_loop():
-    print("[=        ]")
+    print("[█        ]")
     time.sleep(0.2)
     delete_last_line()
-    print("[==       ]")
+    print("[██       ]")
     time.sleep(0.2)
     delete_last_line()
-    print("[===      ]")
+    print("[███      ]")
     time.sleep(0.2)
     delete_last_line()
-    print("[====     ]")
+    print("[████     ]")
     time.sleep(0.2)
     delete_last_line()
-    print("[=====    ]")
+    print("[█████    ]")
     time.sleep(0.2)
     delete_last_line()
-    print("[======   ]")
+    print("[██████   ]")
     time.sleep(0.2)
     delete_last_line()
-    print("[=======  ]")
+    print("[███████  ]")
     time.sleep(0.2)
     delete_last_line()
-    print("[=========]")
+    print("[█████████]")
     time.sleep(2)
 
 def countdown(minutes, break_minutes):
@@ -185,9 +187,10 @@ def countdown(minutes, break_minutes):
     x = f"Quote of the day: {random.choice(motivational_quotes)}"
     print(x)
     for i in range(minutes * 60, 0, -1):
+        t = (minutes * 60 - i) / (minutes * 60) * 100
         print(f"Time remaining (focus):\n{render_time(i)}")
         print(
-            f"\nYou're {(minutes * 60 - i) / (minutes * 60) * 100:.2f}% "
+            f"\nYou're {t:.2f}% "
             "done with your focus time!"
         )
         if show_time != 30:
@@ -196,6 +199,31 @@ def countdown(minutes, break_minutes):
             if show_time == 30:
                 show_time = 0
                 x = f"Quote of the day: {random.choice(motivational_quotes)}"
+
+        print("")
+        if t >= 90:
+            print("[█████████]")
+        elif t >= 80:
+            print("[████████ ]")
+        elif t >= 70:
+            print("[███████  ]")
+        elif t >= 60:
+            print("[██████   ]")
+        elif t >= 50:
+            print("[█████    ]")
+        elif t >= 40:
+            print("[████     ]")
+        elif t >= 30:
+            print("[███      ]")
+        elif t >= 20:
+            print("[██       ]")
+        elif t >= 10:
+            print("[█        ]")
+        elif t >= 0:
+            print("[         ]")
+
+        
+        
         time.sleep(1)
         os.system("clear")
 
@@ -214,6 +242,29 @@ def countdown(minutes, break_minutes):
             if show_time == 30:
                 show_time = 0
                 x = f"Quote of the day: {random.choice(motivational_quotes)}"
+
+
+        if t >= 90:
+            print("[█████████]")
+        elif t >= 80:
+            print("[████████ ]")
+        elif t >= 70:
+            print("[███████  ]")
+        elif t >= 60:
+            print("[██████   ]")
+        elif t >= 50:
+            print("[█████    ]")
+        elif t >= 40:
+            print("[████     ]")
+        elif t >= 30:
+            print("[███      ]")
+        elif t >= 20:
+            print("[██       ]")
+        elif t >= 10:
+            print("[█        ]")
+        elif t >= 0:
+                    print("[         ]")
+        
         time.sleep(1)
         os.system("clear")
     print("Pomodoro complete! Take a break or start another session.")
@@ -229,6 +280,8 @@ os.system("clear")
 
 
 while True:
+    min = 0
+    break_min = 9
     option = 0
     print(r""" Welcome to the...
      ____  ____  _      ____  ____  ____  ____  ____    _____ _  _      _____ ____ 
