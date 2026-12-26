@@ -17,7 +17,7 @@ loading_time = 0
 
 
 
-motivational_quotes = ["Keep going!", "Stay focused!", "Get off of that Y0uTube!", "You can do it!", "Almost there!", "Don't give up!", "Keep pushing!", "Stay strong!", "Focus on your goals!", "Believe in yourself!", "One small step for man, one giant leap for mankind!"]    
+motivational_quotes = ["Keep going!", "Stay focused!", "Get off of Y0uTube!", "You can do it!", "Almost there!", "Don't give up!", "Keep pushing!", "Stay strong!", "Focus on your goals!", "Believe in yourself!", "One small step for man, one giant leap for mankind!"]    
 x = 0
 name = ""
 
