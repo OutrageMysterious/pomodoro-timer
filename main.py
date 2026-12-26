@@ -227,6 +227,17 @@ def countdown(minutes, break_minutes):
         time.sleep(1)
         os.system("clear")
 
+    print("Congratulations! Focus time complete! Now take a break.")
+    time.sleep(3)
+    os.system("clear")
+    print("Starting break timer in 3...")
+    time.sleep(1)
+    print("Starting break timer in 2...")
+    time.sleep(1)
+    print("Starting break timer in 1...")
+    time.sleep(1)
+    os.system("clear")
+
     show_time = 0
     x = f"Quote of the day: {random.choice(motivational_quotes)}"
 
@@ -269,7 +280,15 @@ def countdown(minutes, break_minutes):
         time.sleep(1)
         os.system("clear")
     print("Pomodoro complete! Take a break or start another session.")
+    time.sleep(3)
+    os.system("clear")
+    print("Returning in 3...")
     time.sleep(1)
+    print("Returning in 2...")
+    time.sleep(1)
+    print("Returning in 1...")
+    time.sleep(1)
+    os.system("clear")
 
 def timer(minutes):
     numbers = [r"""
@@ -435,6 +454,16 @@ def timer(minutes):
 
         
         
+        time.sleep(1)
+        os.system("clear")
+        print("Pomodoro complete! Take a break or start another session.")
+        time.sleep(3)
+        os.system("clear")
+        print("Returning in 3...")
+        time.sleep(1)
+        print("Returning in 2...")
+        time.sleep(1)
+        print("Returning in 1...")
         time.sleep(1)
         os.system("clear")
 
