@@ -231,9 +231,10 @@ def countdown(minutes, break_minutes):
     x = f"Quote of the day: {random.choice(motivational_quotes)}"
 
     for i in range(break_minutes * 60, 0, -1):
+        t = (break_minutes * 60 - i) / (break_minutes * 60) * 100
         print(f"Time remaining (break):\n{render_time(i)}")
         print(
-            f"\nYou're {(break_minutes * 60 - i) / (break_minutes * 60) * 100:.2f}% "
+            f"\nYou're {t:.2f}% "
             "done with your break time!"
         )
         if show_time != 30:
@@ -270,18 +271,181 @@ def countdown(minutes, break_minutes):
     print("Pomodoro complete! Take a break or start another session.")
     time.sleep(1)
 
+def timer(minutes):
+    numbers = [r"""
+      /$$$$$$ 
+     /$$$_  $$
+    | $$$$\ $$
+    | $$ $$ $$
+    | $$\ $$$$
+    | $$ \ $$$
+    |  $$$$$$/
+     \______/ 
+    """, r"""
+       /$$  
+     /$$$$  
+    |_  $$  
+      | $$  
+      | $$  
+      | $$  
+     /$$$$$$
+    |______/        
+    """, r"""
+      /$$$$$$ 
+     /$$__  $$
+    |__/  \ $$
+      /$$$$$$/
+     /$$____/ 
+    | $$      
+    | $$$$$$$$
+    |________/
+    """, r"""
+      /$$$$$$ 
+     /$$__  $$
+    |__/  \ $$
+       /$$$$$/
+      |___  $$
+     /$$  \ $$
+    |  $$$$$$/
+     \______/        
+    """, r"""
+     /$$   /$$
+    | $$  | $$
+    | $$  | $$
+    | $$$$$$$$
+    |_____  $$
+          | $$
+          | $$
+          |__/      
+    """, r"""
+     /$$$$$$$ 
+    | $$____/ 
+    | $$      
+    | $$$$$$$ 
+    |_____  $$
+     /$$  \ $$
+    |  $$$$$$/
+     \______/ 
+    """, r"""
+      /$$$$$$ 
+     /$$__  $$
+    | $$  \__/
+    | $$$$$$$ 
+    | $$__  $$
+    | $$  \ $$
+    |  $$$$$$/
+     \______/ 
+    """, r"""
+     /$$$$$$$$
+    |_____ $$/
+         /$$/ 
+        /$$/  
+       /$$/   
+      /$$/    
+     /$$/     
+    |__/      
+    """, r"""
+      /$$$$$$ 
+     /$$__  $$
+    | $$  \ $$
+    |  $$$$$$/
+     >$$__  $$
+    | $$  \ $$
+    |  $$$$$$/
+     \______/ 
+    """, r"""
+      /$$$$$$ 
+     /$$__  $$
+    | $$  \ $$
+    |  $$$$$$$
+     \____  $$
+     /$$  \ $$
+    |  $$$$$$/
+     \______/ 
+    """]
+    number_width = max(
+        len(line) for number in numbers for line in number.splitlines()
+    )  
 
+    colon_lines = [
+    " ",
+    " ",
+    " /$$",
+    "| $$",
+    " ",
+    " /$$",
+    "| $$",
+    " ",
+    ]
+
+    def render_time(seconds):
+        time_text = f"{seconds // 60:02d}:{seconds % 60:02d}"
+        parts = []
+
+        for character in time_text:
+            if character == ":":
+                parts.append(colon_lines)
+            else:
+                parts.append(numbers[int(character)].splitlines())
+
+        return "\n".join(
+            " ".join(f"{line:<{number_width}}" for line in row).rstrip()
+            for row in zip(*parts)
+        )
+    
+
+    show_time = 0
+    x = f"Quote of the day: {random.choice(motivational_quotes)}"
+    print(x)
+    for i in range(minutes * 60, 0, -1):
+        t = (minutes * 60 - i) / (minutes * 60) * 100
+        print(f"Time remaining:\n{render_time(i)}")
+        print(
+            f"\nYou're {t:.2f}% "
+            "done with your time!"
+        )
+        if show_time != 30:
+            print(x)
+            show_time += 1
+            if show_time == 30:
+                show_time = 0
+                x = f"Quote of the day: {random.choice(motivational_quotes)}"
+
+        print("")
+        if t >= 90:
+            print("[█████████]")
+        elif t >= 80:
+            print("[████████ ]")
+        elif t >= 70:
+            print("[███████  ]")
+        elif t >= 60:
+            print("[██████   ]")
+        elif t >= 50:
+            print("[█████    ]")
+        elif t >= 40:
+            print("[████     ]")
+        elif t >= 30:
+            print("[███      ]")
+        elif t >= 20:
+            print("[██       ]")
+        elif t >= 10:
+            print("[█        ]")
+        elif t >= 0:
+            print("[         ]")
 
         
+        
+        time.sleep(1)
+        os.system("clear")
 
 
 
 os.system("clear")
 
-
+# main loop
 while True:
     min = 0
-    break_min = 9
+    break_min = 0
     option = 0
     print(r""" Welcome to the...
      ____  ____  _      ____  ____  ____  ____  ____    _____ _  _      _____ ____ 
@@ -294,8 +458,9 @@ while True:
     print("Select an option:")
     print("[1] Start Pomodoro")
     print("[2] Custom Pomodoro")
-    print("[3] View User Stats")
-    print("[4] Exit")
+    print("[3] Normal Timer")
+    print("[4] View User Stats")
+    print("[5] Exit")
     try:
         option = int(input("> "))
     except ValueError:
@@ -317,6 +482,8 @@ while True:
             
             """)
             if option == 1:
+                min = 0
+                break_min = 0
                 while True:
                     try:
                         print("Select length:")
@@ -352,6 +519,7 @@ while True:
                 break
                             
             elif option == 2:
+                min = 0
                 while True:
                     try:
                         print("Type length of focus time in minutes:")
@@ -366,17 +534,51 @@ while True:
                         loading_loop()
                         loading_time += 3.4
                         os.system("clear")
-                        break
-                if min != 0:
-                    countdown(min, break_min)
-                    total_min += min
-                    total_break_min += break_min
-                    total_time += min + break_min
-                    total_sessions += 1
+                        
+                        if min <= 0 or break_min <= 0:
+                            print("Invalid input. Please enter a positive number for both inputs.")
+                            time.sleep(1)
+                            os.system("clear")
+                        else:
+                            break
+
+                countdown(min, break_min)
+                total_min += min
+                total_break_min += break_min
+                total_time += min + break_min
+                total_sessions += 1
 
                 break
 
             elif option == 3:
+                min = 0
+                while True:
+                    try:
+                        print("Type length of timer in minutes:")
+                        min = int(input("> "))
+                    except ValueError:
+                        print("Invalid input. Please enter a number for both inputs.")
+                        time.sleep(1)
+                        os.system("clear")
+                    else:
+                        loading_loop()
+                        loading_time += 3.4
+                        os.system("clear")
+                        if min <= 0:
+                            print("Invalid input. Please enter a positive number for both inputs.")
+                            time.sleep(1)
+                            os.system("clear")
+                        else:
+                            break
+
+                timer(min)
+                total_min += min
+                total_time += min
+                total_sessions += 1
+
+                break
+
+            elif option == 4:
                 name = input("What's your name? \n> ")
                 print(f"Hello, {name}! View your stats below:")
                 time.sleep(1)
@@ -420,7 +622,7 @@ while True:
                 
                 
 
-            elif option == 4:
+            elif option == 5:
                 print("Thanks for using my Pomodoro timer!")
                 print("Made by OutrageMysterious. ")
                 time.sleep(5)
