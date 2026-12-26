@@ -2,10 +2,11 @@ import time
 import os
 import sys
 import random
-
+from colorama import Fore, Back, Style
 
 min = 0
 break_min = 0
+print(Style.RESET_ALL)
 
 total_sessions = 0
 
@@ -227,7 +228,7 @@ def countdown(minutes, break_minutes):
         time.sleep(1)
         os.system("clear")
 
-    print("Congratulations! Focus time complete! Now take a break.")
+    print(Fore.GREEN + "Congratulations! Focus time complete! Now take a break.")
     time.sleep(3)
     os.system("clear")
     print("Starting break timer in 3...")
@@ -237,6 +238,7 @@ def countdown(minutes, break_minutes):
     print("Starting break timer in 1...")
     time.sleep(1)
     os.system("clear")
+    print(Style.RESET_ALL)
 
     show_time = 0
     x = f"Quote of the day: {random.choice(motivational_quotes)}"
@@ -279,7 +281,7 @@ def countdown(minutes, break_minutes):
         
         time.sleep(1)
         os.system("clear")
-    print("Pomodoro complete! Take a break or start another session.")
+    print(Fore.GREEN + "Pomodoro complete! Take a break or start another session.")
     time.sleep(3)
     os.system("clear")
     print("Returning in 3...")
@@ -289,6 +291,7 @@ def countdown(minutes, break_minutes):
     print("Returning in 1...")
     time.sleep(1)
     os.system("clear")
+    print(Style.RESET_ALL)
 
 def timer(minutes):
     numbers = [r"""
@@ -456,7 +459,7 @@ def timer(minutes):
         
         time.sleep(1)
         os.system("clear")
-        print("Pomodoro complete! Take a break or start another session.")
+        print(Fore.GREEN + "Pomodoro complete! Take a break or start another session.")
         time.sleep(3)
         os.system("clear")
         print("Returning in 3...")
@@ -466,7 +469,7 @@ def timer(minutes):
         print("Returning in 1...")
         time.sleep(1)
         os.system("clear")
-
+        print(Style.RESET_ALL)
 
 
 os.system("clear")
